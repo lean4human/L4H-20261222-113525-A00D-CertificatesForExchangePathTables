@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "6577491e9599d48b69989be0f990b209240a2a084536bcbb170a10ef14657089",
-      "source": {
-        "revision": "7551234862ce41b4eba62691ae9a2395de780830",
-        "path": "README.md",
-        "sha256": "e84bc39ebc5d9ad135e3aeca98abcb84a89bd2cd7fc455746483c8749df9eb8f",
-        "authors": [
-          "Xingzhi Zhan"
-        ],
-        "locator": "Section 2, the exchange path tables on pages 6 and 7",
-        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition."
-      },
       "reading": {
         "en": {
           "statement": "For each of the fifteen printed rows of the two exchange path tables, the displayed paths each list all sites once. Each path joins one endpoint of the first deleted track to one endpoint of the other, and the two paths use all four distinct endpoints. The multiset of consecutive unordered pairs in the two paths is exactly the multiset of the red and blue cyclic orders with one copy of each of the two deleted track pairs removed.",
@@ -35,7 +23,43 @@
           "title": "轨道交换路径表的证书",
           "value": "命题编码印出的每一行，Lean 内核判定复核所有端点与重数条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Parallel copies remain distinct as multiplicities when one copy is removed.",
+        "correspondence": {
+          "conclusion": "Both words are Hamilton paths with the required ends and their combined list of edge pairs gives precisely the remaining multiset.",
+          "correspondence": "The fifteen printed certificates in the ordinary and special exchange path tables.",
+          "definitions": "An unordered pair is represented by its two sorted endpoints. List permutation compares multiplicities.",
+          "hypotheses": "Each row supplies the blue order and both deleted tracks and both path words.",
+          "reviewer": "site-review-H_2S6HwyRudVrs47azGgpbMX1U2asjemZnHE0oZW62M",
+          "scope": "The fifteen printed certificates in the ordinary and special exchange path tables.",
+          "source_statement": "Both words are Hamilton paths with the required ends and their combined list of edge pairs gives precisely the remaining multiset."
+        },
+        "dependencies": "This is a finite computation over the original rows and uses no inferred rows.",
+        "domains": "The fifteen printed certificates in the ordinary and special exchange path tables.",
+        "evidence": {
+          "audit_sha256": "965b6a44f70b08fa0f7e44907e30ebf212dcace5f5a91a3fd2e9358b62b94a5d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "25c86bacc47125fc36f8d8ee8ec2125e5afc80297dc8a3d64239e3936379e7cf"
+        },
+        "nonvacuity": "The first row in the first table gives two routes on five sites, with two pairs occurring twice among the remaining tracks.",
+        "preparer": "site-publication-7551234862ce41b4eba62691ae9a2395de780830",
+        "reviewer": "site-review-H_2S6HwyRudVrs47azGgpbMX1U2asjemZnHE0oZW62M",
+        "source_sha256": "e84bc39ebc5d9ad135e3aeca98abcb84a89bd2cd7fc455746483c8749df9eb8f",
+        "target_digest": "6577491e9599d48b69989be0f990b209240a2a084536bcbb170a10ef14657089"
+      },
+      "source": {
+        "authors": [
+          "Xingzhi Zhan"
+        ],
+        "locator": "Section 2, the exchange path tables on pages 6 and 7",
+        "path": "README.md",
+        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition.",
+        "revision": "7551234862ce41b4eba62691ae9a2395de780830",
+        "sha256": "e84bc39ebc5d9ad135e3aeca98abcb84a89bd2cd7fc455746483c8749df9eb8f"
+      },
+      "state": "ready",
+      "target_digest": "6577491e9599d48b69989be0f990b209240a2a084536bcbb170a10ef14657089"
     }
   }
 }

@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Duplicate consecutive pairs survive deletion of one copy because the representation is a list.",
+      "clause": "source-claim",
+      "conclusion": "Both site words are permutations, the four endpoints are covered and the two paths together use exactly the remaining multiplicities.",
+      "definitions": "Consecutive pairs are canonically ordered by minimum and maximum. Path lists omit the cyclic return.",
+      "dependencies": "The independent integer check compares counters of unordered edges including the two deleted occurrences.",
+      "hypotheses": "The red order is the initial natural interval and the displayed blue permutation specifies the second cycle.",
+      "nonvacuity": "For the first row the two paths connect zero to three and four to one. Both contain five distinct sites.",
+      "quantifiers": "The conjunction fixes fifteen rows and requires the certificate predicate on each row.",
+      "scope_and_credit": "The fifteen rows are the two printed path tables on pages six and seven, not an assertion about every possible order.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "25c86bacc47125fc36f8d8ee8ec2125e5afc80297dc8a3d64239e3936379e7cf",
+  "repository": "lean4human/L4H-20261222-113525-A00D-CertificatesForExchangePathTables",
+  "reviewer_operation": "site-review-H_2S6HwyRudVrs47azGgpbMX1U2asjemZnHE0oZW62M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The conjunction fixes fifteen rows and requires the certificate predicate on each row. Consecutive pairs are canonically ordered by minimum and maximum. Path lists omit the cyclic return. The red order is the initial natural interval and the displayed blue permutation specifies the second cycle. Both site words are permutations, the four endpoints are covered and the two paths together use exactly the remaining multiplicities.",
+  "source_digest": "e84bc39ebc5d9ad135e3aeca98abcb84a89bd2cd7fc455746483c8749df9eb8f",
+  "target_id": "proposition"
+}
