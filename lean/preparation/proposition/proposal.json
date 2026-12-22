@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Then delete $T_1$ and $T_2$ and compare the remaining edge multiplicities with the consecutive pairs in the words.",
+      "id": "source-claim",
+      "lean_fragment": "exchangeTable.length = 15 ∧ ∀ row ∈ exchangeTable, certificateHolds row",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-7551234862ce41b4eba62691ae9a2395de780830",
+  "reading": {
+    "en": {
+      "contribution": "The proposed target encodes every printed row. A Lean kernel decision check reproduced all endpoint and multiplicity conditions.",
+      "credit": "Xingzhi Zhan, arXiv preprint 2612.14683, version 1, December 2026.",
+      "motivation": "Do the displayed path words give valid exchange certificates?",
+      "statement": "For each of the fifteen printed rows of the two exchange path tables, the displayed paths each list all sites once. Each path joins one endpoint of the first deleted track to one endpoint of the other, and the two paths use all four distinct endpoints. The multiset of consecutive unordered pairs in the two paths is exactly the multiset of the red and blue cyclic orders with one copy of each of the two deleted track pairs removed.",
+      "title": "Certificates for the exchange path tables"
+    },
+    "zh": {
+      "contribution": "命题编码印出的每一行，Lean 内核判定复核所有端点与重数条件。",
+      "credit": "结论和证明见詹兴致的 arXiv 预印本第一版。",
+      "motivation": "所列路径词是否提供有效的交换证书？",
+      "statement": "对两个轨道交换表中的十五行，每条所列路均恰好经过所有站点一次。每条路连接第一条删除轨道的一个端点与第二条的一个端点，两条路合计使用四个不同端点。两条路上连续无序对的多重集，恰是红蓝两个循环顺序的无序对多重集各删去一份所标轨道对之后的结果。",
+      "title": "轨道交换路径表的证书"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-113525-A00D-CertificatesForExchangePathTables",
+  "review_scope": {
+    "boundary_cases": "Parallel copies remain distinct as multiplicities when one copy is removed.",
+    "correspondence": {
+      "conclusion": "Both words are Hamilton paths with the required ends and their combined list of edge pairs gives precisely the remaining multiset.",
+      "correspondence": "The fifteen printed certificates in the ordinary and special exchange path tables.",
+      "definitions": "An unordered pair is represented by its two sorted endpoints. List permutation compares multiplicities.",
+      "hypotheses": "Each row supplies the blue order and both deleted tracks and both path words.",
+      "reviewer": "site-review-H_2S6HwyRudVrs47azGgpbMX1U2asjemZnHE0oZW62M",
+      "scope": "The fifteen printed certificates in the ordinary and special exchange path tables.",
+      "source_statement": "Both words are Hamilton paths with the required ends and their combined list of edge pairs gives precisely the remaining multiset."
+    },
+    "dependencies": "This is a finite computation over the original rows and uses no inferred rows.",
+    "domains": "The fifteen printed certificates in the ordinary and special exchange path tables.",
+    "nonvacuity": "The first row in the first table gives two routes on five sites, with two pairs occurring twice among the remaining tracks.",
+    "preparer": "site-publication-7551234862ce41b4eba62691ae9a2395de780830",
+    "reviewer": "site-review-H_2S6HwyRudVrs47azGgpbMX1U2asjemZnHE0oZW62M",
+    "source_sha256": "e84bc39ebc5d9ad135e3aeca98abcb84a89bd2cd7fc455746483c8749df9eb8f",
+    "target_digest": "6577491e9599d48b69989be0f990b209240a2a084536bcbb170a10ef14657089"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xingzhi Zhan"
+    ],
+    "locator": "Section 2, the exchange path tables on pages 6 and 7",
+    "path": "README.md",
+    "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition.",
+    "revision": "7551234862ce41b4eba62691ae9a2395de780830",
+    "sha256": "e84bc39ebc5d9ad135e3aeca98abcb84a89bd2cd7fc455746483c8749df9eb8f"
+  },
+  "source_digest": "e84bc39ebc5d9ad135e3aeca98abcb84a89bd2cd7fc455746483c8749df9eb8f",
+  "sources": {
+    "README.md": {
+      "sha256": "e84bc39ebc5d9ad135e3aeca98abcb84a89bd2cd7fc455746483c8749df9eb8f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nstructure TrackCertificate where\n  blue : List ℕ\n  deletedFirst : ℕ × ℕ\n  deletedSecond : ℕ × ℕ\n  firstPath : List ℕ\n  secondPath : List ℕ\n\ndef trackPair (u v : ℕ) : ℕ × ℕ := (min u v, max u v)\n\ndef trackPairs (w : List ℕ) (closed : Bool) : List (ℕ × ℕ) :=\n  (w.zip (if closed then w.rotate 1 else w.drop 1)).map fun p => trackPair p.1 p.2\n\ndef certificateHolds (row : TrackCertificate) : Prop :=\n  let t := row.blue.length\n  let red := List.range t\n  let left := row.deletedFirst\n  let right := row.deletedSecond\n  let remaining := (trackPairs red true ++ trackPairs row.blue true).erase left |>.erase right\n  let endpoints := [left.1, left.2, right.1, right.2]\n  let connects := fun path : List ℕ =>\n    ∃ a ∈ [left.1, left.2], ∃ b ∈ [right.1, right.2],\n      (path.head? = some a ∧ path.getLast? = some b) ∨\n      (path.head? = some b ∧ path.getLast? = some a)\n  row.blue.Perm red ∧ row.firstPath.Perm red ∧ row.secondPath.Perm red ∧\n    endpoints.Nodup ∧ connects row.firstPath ∧ connects row.secondPath ∧\n    ([row.firstPath.head?, row.firstPath.getLast?, row.secondPath.head?, row.secondPath.getLast?]).Perm\n      (endpoints.map some) ∧\n    (trackPairs row.firstPath false ++ trackPairs row.secondPath false).Perm remaining\n\ndef exchangeTable : List TrackCertificate :=\n  [⟨[0, 1, 3, 4, 2], trackPair 4 0, trackPair 1 3, [0, 1, 2, 4, 3], [4, 3, 2, 0, 1]⟩,\n   ⟨[0, 2, 4, 1, 3], trackPair 0 1, trackPair 2 4, [0, 2, 1, 3, 4], [1, 4, 0, 3, 2]⟩,\n   ⟨[0, 1, 2, 4, 5, 3], trackPair 0 5, trackPair 2 4, [0, 1, 2, 3, 5, 4], [5, 4, 3, 0, 1, 2]⟩,\n   ⟨[0, 1, 3, 5, 2, 4], trackPair 0 5, trackPair 1 3, [0, 1, 2, 5, 4, 3], [5, 3, 2, 4, 0, 1]⟩,\n   ⟨[0, 1, 3, 5, 2, 4], trackPair 0 5, trackPair 2 4, [5, 3, 2, 1, 0, 4], [0, 1, 3, 4, 5, 2]⟩,\n   ⟨[0, 1, 3, 5, 2, 4], trackPair 2 3, trackPair 0 4, [3, 5, 0, 1, 2, 4], [2, 5, 4, 3, 1, 0]⟩,\n   ⟨[0, 1, 3, 5, 2, 4], trackPair 3 4, trackPair 2 5, [4, 2, 3, 1, 0, 5], [3, 5, 4, 0, 1, 2]⟩,\n   ⟨[0, 1, 3, 5, 4, 2], trackPair 0 5, trackPair 1 3, [0, 1, 2, 4, 5, 3], [5, 4, 3, 2, 0, 1]⟩,\n   ⟨[0, 1, 3, 5, 4, 2], trackPair 1 2, trackPair 3 5, [1, 0, 5, 4, 2, 3], [2, 0, 1, 3, 4, 5]⟩,\n   ⟨[0, 2, 4, 1, 5, 3], trackPair 0 5, trackPair 2 4, [0, 1, 2, 3, 5, 4], [5, 1, 4, 3, 0, 2]⟩,\n   ⟨[0, 2, 4, 1, 5, 3], trackPair 0 5, trackPair 1 4, [5, 3, 0, 1, 2, 4], [0, 2, 3, 4, 5, 1]⟩,\n   ⟨[0, 1, 4, 5, 2, 3], trackPair 0 1, trackPair 2 5, [1, 0, 5, 4, 3, 2], [0, 3, 2, 1, 4, 5]⟩,\n   ⟨[0, 1, 3, 2, 5, 4], trackPair 0 5, trackPair 2 3, [0, 1, 2, 5, 4, 3], [5, 4, 0, 1, 3, 2]⟩,\n   ⟨[0, 1, 3, 2, 5, 4], trackPair 0 5, trackPair 4 3, [5, 4, 0, 1, 2, 3], [0, 1, 3, 2, 5, 4]⟩,\n   ⟨[0, 1, 3, 2, 5, 4], trackPair 4 3, trackPair 2 5, [4, 5, 0, 1, 3, 2], [3, 2, 1, 0, 4, 5]⟩]\n\ndef wishpool_target_prop : Prop :=\n  exchangeTable.length = 15 ∧ ∀ row ∈ exchangeTable, certificateHolds row\n",
+    "state": "preparing",
+    "target_digest": "6577491e9599d48b69989be0f990b209240a2a084536bcbb170a10ef14657089"
+  },
+  "target_id": "proposition"
+}
