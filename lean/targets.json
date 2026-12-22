@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-113525-A00D-CertificatesForExchangePathTables",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "6577491e9599d48b69989be0f990b209240a2a084536bcbb170a10ef14657089",
+      "source": {
+        "revision": "7551234862ce41b4eba62691ae9a2395de780830",
+        "path": "README.md",
+        "sha256": "e84bc39ebc5d9ad135e3aeca98abcb84a89bd2cd7fc455746483c8749df9eb8f",
+        "authors": [
+          "Xingzhi Zhan"
+        ],
+        "locator": "Section 2, the exchange path tables on pages 6 and 7",
+        "prior_credit": "Xingzhi Zhan states and proves this step of the argument in the cited fixed edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each of the fifteen printed rows of the two exchange path tables, the displayed paths each list all sites once. Each path joins one endpoint of the first deleted track to one endpoint of the other, and the two paths use all four distinct endpoints. The multiset of consecutive unordered pairs in the two paths is exactly the multiset of the red and blue cyclic orders with one copy of each of the two deleted track pairs removed.",
+          "title": "Certificates for the exchange path tables",
+          "value": "The proposed target encodes every printed row. A Lean kernel decision check reproduced all endpoint and multiplicity conditions."
+        },
+        "zh": {
+          "statement": "对两个轨道交换表中的十五行，每条所列路均恰好经过所有站点一次。每条路连接第一条删除轨道的一个端点与第二条的一个端点，两条路合计使用四个不同端点。两条路上连续无序对的多重集，恰是红蓝两个循环顺序的无序对多重集各删去一份所标轨道对之后的结果。",
+          "title": "轨道交换路径表的证书",
+          "value": "命题编码印出的每一行，Lean 内核判定复核所有端点与重数条件。"
+        }
+      }
+    }
+  }
 }
